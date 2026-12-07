@@ -1,0 +1,56 @@
+<svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomy of a directory object ACE" width="100%" style="max-width:880px;height:auto;display:block;margin:0 auto">
+<defs>
+<marker id="oa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+<style>
+.toa { font: 500 13px system-ui,sans-serif; fill: currentColor; }
+.soa { font: 400 11px system-ui,sans-serif; fill: currentColor; opacity: .72; }
+.boa { font: 600 14px system-ui,sans-serif; fill: currentColor; }
+.moa { font: 500 12px ui-monospace,Consolas,monospace; fill: currentColor; }
+.lnoa { stroke: currentColor; stroke-width: 1.6; fill: none; opacity:.75; marker-end: url(#oa-arrow); }
+.ploa { stroke: currentColor; stroke-width: 1.3; fill: none; opacity:.5; }
+.bxoa { stroke-opacity:.6; stroke-width:1.4; }
+</style>
+<text x="440.0" y="22.0" text-anchor="middle" dominant-baseline="middle" class="boa">An object ACE says who, what right, on which property or right, and on which kind of child object</text>
+<rect x="65.0" y="70" width="70" height="46" rx="8" fill="#55A868" fill-opacity="0.28" stroke="#55A868" class="bxoa"/>
+<text x="100.0" y="93.0" text-anchor="middle" dominant-baseline="middle" class="moa">OA</text>
+<rect x="65.0" y="160" width="70" height="56" rx="8" fill="#55A868" fill-opacity="0.12" stroke="#55A868" class="bxoa"/>
+<text x="100.0" y="179.5" text-anchor="middle" dominant-baseline="middle" class="toa">type</text>
+<text x="100.0" y="196.5" text-anchor="middle" dominant-baseline="middle" class="soa">object allow</text>
+<path d="M100.0,116 L100.0,156" class="lnoa" stroke-dasharray="5 4"/>
+<rect x="157.0" y="70" width="90" height="46" rx="8" fill="#8C8C8C" fill-opacity="0.28" stroke="#8C8C8C" class="bxoa"/>
+<text x="202.0" y="93.0" text-anchor="middle" dominant-baseline="middle" class="moa">CIIO</text>
+<rect x="157.0" y="160" width="90" height="56" rx="8" fill="#8C8C8C" fill-opacity="0.12" stroke="#8C8C8C" class="bxoa"/>
+<text x="202.0" y="179.5" text-anchor="middle" dominant-baseline="middle" class="toa">flags</text>
+<text x="202.0" y="196.5" text-anchor="middle" dominant-baseline="middle" class="soa">children only</text>
+<path d="M202.0,116 L202.0,156" class="lnoa" stroke-dasharray="5 4"/>
+<rect x="269.0" y="70" width="70" height="46" rx="8" fill="#DD8452" fill-opacity="0.28" stroke="#DD8452" class="bxoa"/>
+<text x="304.0" y="93.0" text-anchor="middle" dominant-baseline="middle" class="moa">CR</text>
+<rect x="269.0" y="160" width="70" height="56" rx="8" fill="#DD8452" fill-opacity="0.12" stroke="#DD8452" class="bxoa"/>
+<text x="304.0" y="179.5" text-anchor="middle" dominant-baseline="middle" class="toa">right</text>
+<text x="304.0" y="196.5" text-anchor="middle" dominant-baseline="middle" class="soa">control access</text>
+<path d="M304.0,116 L304.0,156" class="lnoa" stroke-dasharray="5 4"/>
+<rect x="361.0" y="70" width="150" height="46" rx="8" fill="#8172B3" fill-opacity="0.28" stroke="#8172B3" class="bxoa"/>
+<text x="436.0" y="93.0" text-anchor="middle" dominant-baseline="middle" class="moa">00299570-…</text>
+<rect x="361.0" y="160" width="150" height="56" rx="8" fill="#8172B3" fill-opacity="0.12" stroke="#8172B3" class="bxoa"/>
+<text x="436.0" y="179.5" text-anchor="middle" dominant-baseline="middle" class="toa">object type</text>
+<text x="436.0" y="196.5" text-anchor="middle" dominant-baseline="middle" class="soa">Reset Password</text>
+<path d="M436.0,116 L436.0,156" class="lnoa" stroke-dasharray="5 4"/>
+<rect x="533.0" y="70" width="150" height="46" rx="8" fill="#4C72B0" fill-opacity="0.28" stroke="#4C72B0" class="bxoa"/>
+<text x="608.0" y="93.0" text-anchor="middle" dominant-baseline="middle" class="moa">bf967aba-…</text>
+<rect x="533.0" y="160" width="150" height="56" rx="8" fill="#4C72B0" fill-opacity="0.12" stroke="#4C72B0" class="bxoa"/>
+<text x="608.0" y="179.5" text-anchor="middle" dominant-baseline="middle" class="toa">inherited object type</text>
+<text x="608.0" y="196.5" text-anchor="middle" dominant-baseline="middle" class="soa">user objects</text>
+<path d="M608.0,116 L608.0,156" class="lnoa" stroke-dasharray="5 4"/>
+<rect x="705.0" y="70" width="110" height="46" rx="8" fill="#CCB974" fill-opacity="0.28" stroke="#CCB974" class="bxoa"/>
+<text x="760.0" y="93.0" text-anchor="middle" dominant-baseline="middle" class="moa">GG_IT</text>
+<rect x="705.0" y="160" width="110" height="56" rx="8" fill="#CCB974" fill-opacity="0.12" stroke="#CCB974" class="bxoa"/>
+<text x="760.0" y="179.5" text-anchor="middle" dominant-baseline="middle" class="toa">trustee</text>
+<text x="760.0" y="196.5" text-anchor="middle" dominant-baseline="middle" class="soa">who</text>
+<path d="M760.0,116 L760.0,156" class="lnoa" stroke-dasharray="5 4"/>
+<text x="440.0" y="58.0" text-anchor="middle" dominant-baseline="middle" class="soa">(OA;CIIO;CR;00299570-246d-11d0-a768-00aa006e0529;bf967aba-0de6-11d0-a285-00aa003049e2;GG_IT)</text>
+<text x="440.0" y="258.0" text-anchor="middle" dominant-baseline="middle" class="toa">Read as: members of GG_IT may reset the password of every user object below this OU,</text>
+<text x="440.0" y="282.0" text-anchor="middle" dominant-baseline="middle" class="soa">and may do nothing else with it. Leave out the object type and the right covers everything.</text>
+</svg>

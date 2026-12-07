@@ -1,0 +1,51 @@
+<svg viewBox="0 0 880 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The contoso.test directory tree" width="100%" style="max-width:880px;height:auto;display:block;margin:0 auto">
+<defs>
+<marker id="ad-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+<style>
+.tad { font: 500 13px system-ui,sans-serif; fill: currentColor; }
+.sad { font: 400 11px system-ui,sans-serif; fill: currentColor; opacity: .72; }
+.bad { font: 600 14px system-ui,sans-serif; fill: currentColor; }
+.mad { font: 500 12px ui-monospace,Consolas,monospace; fill: currentColor; }
+.lnad { stroke: currentColor; stroke-width: 1.6; fill: none; opacity:.75; marker-end: url(#ad-arrow); }
+.plad { stroke: currentColor; stroke-width: 1.3; fill: none; opacity:.5; }
+.bxad { stroke-opacity:.6; stroke-width:1.4; }
+</style>
+<text x="440.0" y="22.0" text-anchor="middle" dominant-baseline="middle" class="bad">A directory is a tree: every object has a distinguished name that spells out its path</text>
+<rect x="330" y="40" width="220" height="46" rx="8" fill="#4C72B0" fill-opacity="0.25" stroke="#4C72B0" class="bxad"/>
+<text x="440.0" y="54.5" text-anchor="middle" dominant-baseline="middle" class="tad">DC=contoso,DC=test</text>
+<text x="440.0" y="71.5" text-anchor="middle" dominant-baseline="middle" class="sad">the domain</text>
+<rect x="20" y="140" width="160" height="56" rx="8" fill="#55A868" fill-opacity="0.22" stroke="#55A868" class="bxad"/>
+<text x="100.0" y="159.5" text-anchor="middle" dominant-baseline="middle" class="tad">OU=Staff</text>
+<text x="100.0" y="176.5" text-anchor="middle" dominant-baseline="middle" class="sad">alice, bob, carol, dave, frank</text>
+<path d="M440,86 C440,112 100,112 100,136" class="lnad"/>
+<rect x="192" y="140" width="160" height="56" rx="8" fill="#8172B3" fill-opacity="0.22" stroke="#8172B3" class="bxad"/>
+<text x="272.0" y="159.5" text-anchor="middle" dominant-baseline="middle" class="tad">OU=Groups</text>
+<text x="272.0" y="176.5" text-anchor="middle" dominant-baseline="middle" class="sad">GG_* and DL_* groups</text>
+<path d="M440,86 C440,112 272,112 272,136" class="lnad"/>
+<rect x="364" y="140" width="160" height="56" rx="8" fill="#DD8452" fill-opacity="0.22" stroke="#DD8452" class="bxad"/>
+<text x="444.0" y="159.5" text-anchor="middle" dominant-baseline="middle" class="tad">OU=Servers</text>
+<text x="444.0" y="176.5" text-anchor="middle" dominant-baseline="middle" class="sad">WEB01, FS01, SQL01</text>
+<path d="M440,86 C440,112 444,112 444,136" class="lnad"/>
+<rect x="536" y="140" width="160" height="56" rx="8" fill="#CCB974" fill-opacity="0.22" stroke="#CCB974" class="bxad"/>
+<text x="616.0" y="159.5" text-anchor="middle" dominant-baseline="middle" class="tad">OU=Service Accounts</text>
+<text x="616.0" y="176.5" text-anchor="middle" dominant-baseline="middle" class="sad">svc-reports, svc-sql…</text>
+<path d="M440,86 C440,112 616,112 616,136" class="lnad"/>
+<rect x="708" y="140" width="160" height="56" rx="8" fill="#8C8C8C" fill-opacity="0.22" stroke="#8C8C8C" class="bxad"/>
+<text x="788.0" y="159.5" text-anchor="middle" dominant-baseline="middle" class="tad">CN=Users</text>
+<text x="788.0" y="176.5" text-anchor="middle" dominant-baseline="middle" class="sad">Domain Admins…</text>
+<path d="M440,86 C440,112 788,112 788,136" class="lnad"/>
+<rect x="20" y="250" width="300" height="56" rx="8" fill="#55A868" fill-opacity="0.18" stroke="#55A868" class="bxad"/>
+<text x="170.0" y="269.5" text-anchor="middle" dominant-baseline="middle" class="mad">CN=alice,OU=Staff,DC=contoso,DC=test</text>
+<text x="170.0" y="286.5" text-anchor="middle" dominant-baseline="middle" class="sad">its distinguished name (DN)</text>
+<path d="M100,196 L100,246" class="lnad" stroke-dasharray="5 4"/>
+<rect x="360" y="230" width="500" height="130" rx="8" fill="#8C8C8C" fill-opacity="0.08" stroke="#8C8C8C" class="bxad"/>
+<text x="372.0" y="252.0" text-anchor="start" dominant-baseline="middle" class="tad">what alice is made of: attributes</text>
+<text x="372.0" y="276.0" text-anchor="start" dominant-baseline="middle" class="sad">sAMAccountName: alice  ·  userPrincipalName: alice@contoso.test</text>
+<text x="372.0" y="294.0" text-anchor="start" dominant-baseline="middle" class="sad">objectSid: S-1-5-21-…-1201  ·  the SID in her tokens (Lab 04)</text>
+<text x="372.0" y="312.0" text-anchor="start" dominant-baseline="middle" class="sad">objectGUID: {…}  ·  never changes, even after a rename or a move</text>
+<text x="372.0" y="330.0" text-anchor="start" dominant-baseline="middle" class="sad">userAccountControl: 512  ·  memberOf: GG_Staff, GG_Finance</text>
+<text x="372.0" y="348.0" text-anchor="start" dominant-baseline="middle" class="sad">pwdLastSet, lastLogonTimestamp: FILETIMEs</text>
+</svg>

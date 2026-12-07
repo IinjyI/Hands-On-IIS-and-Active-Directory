@@ -1,0 +1,44 @@
+<svg viewBox="0 0 880 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kerberos to an IIS site, and the double hop" width="100%" style="max-width:880px;height:auto;display:block;margin:0 auto">
+<defs>
+<marker id="kb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+<style>
+.tkb { font: 500 13px system-ui,sans-serif; fill: currentColor; }
+.skb { font: 400 11px system-ui,sans-serif; fill: currentColor; opacity: .72; }
+.bkb { font: 600 14px system-ui,sans-serif; fill: currentColor; }
+.mkb { font: 500 12px ui-monospace,Consolas,monospace; fill: currentColor; }
+.lnkb { stroke: currentColor; stroke-width: 1.6; fill: none; opacity:.75; marker-end: url(#kb-arrow); }
+.plkb { stroke: currentColor; stroke-width: 1.3; fill: none; opacity:.5; }
+.bxkb { stroke-opacity:.6; stroke-width:1.4; }
+</style>
+<text x="440.0" y="22.0" text-anchor="middle" dominant-baseline="middle" class="bkb">Tickets come from the KDC; the web server only ever sees a ticket encrypted for itself</text>
+<rect x="30" y="150" width="150" height="70" rx="8" fill="#8C8C8C" fill-opacity="0.18" stroke="#8C8C8C" class="bxkb"/>
+<text x="105.0" y="176.5" text-anchor="middle" dominant-baseline="middle" class="tkb">alice&#x27;s browser</text>
+<text x="105.0" y="193.5" text-anchor="middle" dominant-baseline="middle" class="skb">holds a TGT</text>
+<rect x="365" y="40" width="170" height="70" rx="8" fill="#8172B3" fill-opacity="0.22" stroke="#8172B3" class="bxkb"/>
+<text x="450.0" y="66.5" text-anchor="middle" dominant-baseline="middle" class="tkb">KDC (DC01)</text>
+<text x="450.0" y="83.5" text-anchor="middle" dominant-baseline="middle" class="skb">AS and TGS</text>
+<rect x="365" y="270" width="170" height="70" rx="8" fill="#4C72B0" fill-opacity="0.22" stroke="#4C72B0" class="bxkb"/>
+<text x="450.0" y="296.5" text-anchor="middle" dominant-baseline="middle" class="tkb">WEB01 (IIS)</text>
+<text x="450.0" y="313.5" text-anchor="middle" dominant-baseline="middle" class="skb">Reports app as svc-reports</text>
+<rect x="700" y="270" width="150" height="70" rx="8" fill="#DD8452" fill-opacity="0.22" stroke="#DD8452" class="bxkb"/>
+<text x="775.0" y="296.5" text-anchor="middle" dominant-baseline="middle" class="tkb">SQL01</text>
+<text x="775.0" y="313.5" text-anchor="middle" dominant-baseline="middle" class="skb">MSSQLSvc/sql01…</text>
+<line x1="180" y1="158" x2="361" y2="62" class="lnkb"/>
+<text x="262.0" y="100.0" text-anchor="middle" dominant-baseline="middle" class="tkb">1</text>
+<line x1="361" y1="100" x2="184" y2="190" class="lnkb"/>
+<text x="286.0" y="162.0" text-anchor="middle" dominant-baseline="middle" class="tkb">2</text>
+<line x1="180" y1="212" x2="361" y2="295" class="lnkb"/>
+<text x="282.0" y="246.0" text-anchor="middle" dominant-baseline="middle" class="tkb">3</text>
+<line x1="450" y1="270" x2="450" y2="114" class="lnkb" stroke-dasharray="5 4"/>
+<text x="464.0" y="196.0" text-anchor="middle" dominant-baseline="middle" class="tkb">4</text>
+<line x1="535" y1="305" x2="696" y2="305" class="lnkb" stroke-dasharray="5 4"/>
+<text x="615.0" y="296.0" text-anchor="middle" dominant-baseline="middle" class="tkb">5</text>
+<text x="60.0" y="380.0" text-anchor="start" dominant-baseline="middle" class="skb">1  AS exchange: alice&#x27;s password (her key) → a ticket-granting ticket (TGT)</text>
+<text x="60.0" y="398.0" text-anchor="start" dominant-baseline="middle" class="skb">2  TGS exchange: TGT + the SPN &quot;HTTP/web01.contoso.test&quot; → a service ticket for WEB01</text>
+<text x="60.0" y="416.0" text-anchor="start" dominant-baseline="middle" class="skb">3  the HTTP request, with Authorization: Negotiate &lt;service ticket&gt;</text>
+<text x="60.0" y="434.0" text-anchor="start" dominant-baseline="middle" class="skb">4  delegation (S4U2Proxy): the KDC decides whether the Reports app may act as alice</text>
+<text x="60.0" y="452.0" text-anchor="start" dominant-baseline="middle" class="skb">5  the connection to SQL as alice: the &quot;double hop&quot;</text>
+</svg>

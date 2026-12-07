@@ -1,0 +1,53 @@
+<svg viewBox="0 0 880 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Where a failed request leaves its trace" width="100%" style="max-width:880px;height:auto;display:block;margin:0 auto">
+<defs>
+<marker id="lg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+<style>
+.tlg { font: 500 13px system-ui,sans-serif; fill: currentColor; }
+.slg { font: 400 11px system-ui,sans-serif; fill: currentColor; opacity: .72; }
+.blg { font: 600 14px system-ui,sans-serif; fill: currentColor; }
+.mlg { font: 500 12px ui-monospace,Consolas,monospace; fill: currentColor; }
+.lnlg { stroke: currentColor; stroke-width: 1.6; fill: none; opacity:.75; marker-end: url(#lg-arrow); }
+.pllg { stroke: currentColor; stroke-width: 1.3; fill: none; opacity:.5; }
+.bxlg { stroke-opacity:.6; stroke-width:1.4; }
+</style>
+<text x="440.0" y="22.0" text-anchor="middle" dominant-baseline="middle" class="blg">Each layer that can reject a request writes to its own log</text>
+<rect x="20" y="70" width="120" height="60" rx="8" fill="#8C8C8C" fill-opacity="0.18" stroke="#8C8C8C" class="bxlg"/>
+<text x="80.0" y="100.0" text-anchor="middle" dominant-baseline="middle" class="tlg">browser</text>
+<rect x="200" y="70" width="170" height="60" rx="8" fill="#4C72B0" fill-opacity="0.22" stroke="#4C72B0" class="bxlg"/>
+<text x="285.0" y="91.5" text-anchor="middle" dominant-baseline="middle" class="tlg">HTTP.sys</text>
+<text x="285.0" y="108.5" text-anchor="middle" dominant-baseline="middle" class="slg">kernel</text>
+<rect x="430" y="70" width="170" height="60" rx="8" fill="#55A868" fill-opacity="0.22" stroke="#55A868" class="bxlg"/>
+<text x="515.0" y="91.5" text-anchor="middle" dominant-baseline="middle" class="tlg">IIS worker (w3wp)</text>
+<text x="515.0" y="108.5" text-anchor="middle" dominant-baseline="middle" class="slg">modules, handlers</text>
+<rect x="660" y="70" width="200" height="60" rx="8" fill="#DD8452" fill-opacity="0.22" stroke="#DD8452" class="bxlg"/>
+<text x="760.0" y="91.5" text-anchor="middle" dominant-baseline="middle" class="tlg">application</text>
+<text x="760.0" y="108.5" text-anchor="middle" dominant-baseline="middle" class="slg">ASP.NET, PHP, …</text>
+<line x1="140" y1="100" x2="196" y2="100" class="lnlg"/>
+<line x1="370" y1="100" x2="426" y2="100" class="lnlg"/>
+<line x1="600" y1="100" x2="656" y2="100" class="lnlg"/>
+<rect x="200" y="170" width="170" height="120" rx="8" fill="#4C72B0" fill-opacity="0.1" stroke="#4C72B0" class="bxlg"/>
+<text x="285.0" y="194.0" text-anchor="middle" dominant-baseline="middle" class="tlg">HTTPERR log</text>
+<text x="285.0" y="220.0" text-anchor="middle" dominant-baseline="middle" class="slg">400 Hostname, URL, Verb</text>
+<text x="285.0" y="238.0" text-anchor="middle" dominant-baseline="middle" class="slg">400 RequestLength</text>
+<text x="285.0" y="256.0" text-anchor="middle" dominant-baseline="middle" class="slg">503 AppOffline</text>
+<text x="285.0" y="274.0" text-anchor="middle" dominant-baseline="middle" class="slg">timeouts, abandoned</text>
+<rect x="430" y="170" width="170" height="120" rx="8" fill="#55A868" fill-opacity="0.1" stroke="#55A868" class="bxlg"/>
+<text x="515.0" y="194.0" text-anchor="middle" dominant-baseline="middle" class="tlg">W3C site log</text>
+<text x="515.0" y="220.0" text-anchor="middle" dominant-baseline="middle" class="slg">status.substatus</text>
+<text x="515.0" y="238.0" text-anchor="middle" dominant-baseline="middle" class="slg">win32 status</text>
+<text x="515.0" y="256.0" text-anchor="middle" dominant-baseline="middle" class="slg">user, time-taken</text>
+<text x="515.0" y="274.0" text-anchor="middle" dominant-baseline="middle" class="slg">(+ Failed Request Tracing)</text>
+<rect x="660" y="170" width="200" height="120" rx="8" fill="#DD8452" fill-opacity="0.1" stroke="#DD8452" class="bxlg"/>
+<text x="760.0" y="194.0" text-anchor="middle" dominant-baseline="middle" class="tlg">event logs</text>
+<text x="760.0" y="220.0" text-anchor="middle" dominant-baseline="middle" class="slg">WAS 5002: pool disabled</text>
+<text x="760.0" y="238.0" text-anchor="middle" dominant-baseline="middle" class="slg">WAS 5011: worker died</text>
+<text x="760.0" y="256.0" text-anchor="middle" dominant-baseline="middle" class="slg">ASP.NET / app errors</text>
+<text x="760.0" y="274.0" text-anchor="middle" dominant-baseline="middle" class="slg">Security: logon failures</text>
+<path d="M285,130 L285,166" class="lnlg" stroke-dasharray="5 4"/>
+<path d="M515,130 L515,166" class="lnlg" stroke-dasharray="5 4"/>
+<path d="M760,130 L760,166" class="lnlg" stroke-dasharray="5 4"/>
+<text x="440.0" y="328.0" text-anchor="middle" dominant-baseline="middle" class="slg">A request rejected by HTTP.sys never reaches the W3C log: look in HTTPERR for what IIS never saw.</text>
+</svg>

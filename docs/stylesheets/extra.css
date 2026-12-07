@@ -1,0 +1,23 @@
+/* Keep notebook-rendered images and matplotlib figures inside the content column */
+.jp-RenderedImage img,
+.md-typeset img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Let wide notebook output (long prints, tracebacks) scroll instead of
+   breaking the page layout */
+.jp-OutputArea-output pre {
+  overflow-x: auto;
+}
+
+/* Pandas/DataFrame-style HTML tables can be wide; scroll them, don't squeeze them */
+.jp-RenderedHTMLCommon table {
+  display: block;
+  overflow-x: auto;
+}
+
+/* A little breathing room around notebook cells */
+.jp-Cell {
+  margin-bottom: 0.75em;
+}

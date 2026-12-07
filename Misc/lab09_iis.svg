@@ -1,0 +1,52 @@
+<svg viewBox="0 0 880 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IIS objects: sites, applications, virtual directories, pools" width="100%" style="max-width:880px;height:auto;display:block;margin:0 auto">
+<defs>
+<marker id="ii-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+<style>
+.tii { font: 500 13px system-ui,sans-serif; fill: currentColor; }
+.sii { font: 400 11px system-ui,sans-serif; fill: currentColor; opacity: .72; }
+.bii { font: 600 14px system-ui,sans-serif; fill: currentColor; }
+.mii { font: 500 12px ui-monospace,Consolas,monospace; fill: currentColor; }
+.lnii { stroke: currentColor; stroke-width: 1.6; fill: none; opacity:.75; marker-end: url(#ii-arrow); }
+.plii { stroke: currentColor; stroke-width: 1.3; fill: none; opacity:.5; }
+.bxii { stroke-opacity:.6; stroke-width:1.4; }
+</style>
+<text x="440.0" y="22.0" text-anchor="middle" dominant-baseline="middle" class="bii">Sites hold applications, applications hold virtual directories, pools run applications</text>
+<rect x="20" y="50" width="520" height="310" rx="8" fill="#4C72B0" fill-opacity="0.06" stroke="#4C72B0" class="bxii"/>
+<text x="30.0" y="70.0" text-anchor="start" dominant-baseline="middle" class="tii">site &quot;Intranet&quot;   bindings: http *:80:intranet.contoso.test · https *:443:…</text>
+<rect x="36" y="86" width="236" height="260" rx="8" fill="#55A868" fill-opacity="0.1" stroke="#55A868" class="bxii"/>
+<text x="46.0" y="106.0" text-anchor="start" dominant-baseline="middle" class="tii">application  /</text>
+<text x="46.0" y="124.0" text-anchor="start" dominant-baseline="middle" class="sii">pool: IntranetApp</text>
+<rect x="48" y="140" width="212" height="56" rx="8" fill="#CCB974" fill-opacity="0.25" stroke="#CCB974" class="bxii"/>
+<text x="154.0" y="159.5" text-anchor="middle" dominant-baseline="middle" class="tii">vdir /</text>
+<text x="154.0" y="176.5" text-anchor="middle" dominant-baseline="middle" class="sii">%LABROOT%\Sites\Intranet</text>
+<rect x="48" y="206" width="212" height="56" rx="8" fill="#CCB974" fill-opacity="0.25" stroke="#CCB974" class="bxii"/>
+<text x="154.0" y="225.5" text-anchor="middle" dominant-baseline="middle" class="tii">vdir /docs</text>
+<text x="154.0" y="242.5" text-anchor="middle" dominant-baseline="middle" class="sii">\\fs01\docs</text>
+<rect x="290" y="86" width="236" height="260" rx="8" fill="#55A868" fill-opacity="0.1" stroke="#55A868" class="bxii"/>
+<text x="300.0" y="106.0" text-anchor="start" dominant-baseline="middle" class="tii">application  /reports</text>
+<text x="300.0" y="124.0" text-anchor="start" dominant-baseline="middle" class="sii">pool: ReportsApp</text>
+<rect x="302" y="140" width="212" height="56" rx="8" fill="#CCB974" fill-opacity="0.25" stroke="#CCB974" class="bxii"/>
+<text x="408.0" y="159.5" text-anchor="middle" dominant-baseline="middle" class="tii">vdir /</text>
+<text x="408.0" y="176.5" text-anchor="middle" dominant-baseline="middle" class="sii">%LABROOT%\Sites\Reports</text>
+<rect x="302" y="206" width="212" height="56" rx="8" fill="#CCB974" fill-opacity="0.25" stroke="#CCB974" class="bxii"/>
+<text x="408.0" y="225.5" text-anchor="middle" dominant-baseline="middle" class="tii">vdir /archive</text>
+<text x="408.0" y="242.5" text-anchor="middle" dominant-baseline="middle" class="sii">%LABROOT%\ReportArchive</text>
+<text x="154.0" y="300.0" text-anchor="middle" dominant-baseline="middle" class="sii">URL /docs/a.pdf</text>
+<text x="154.0" y="318.0" text-anchor="middle" dominant-baseline="middle" class="sii">→ \\fs01\docs\a.pdf</text>
+<text x="408.0" y="300.0" text-anchor="middle" dominant-baseline="middle" class="sii">URL /reports/archive/q3.pdf</text>
+<text x="408.0" y="318.0" text-anchor="middle" dominant-baseline="middle" class="sii">→ …\ReportArchive\q3.pdf</text>
+<rect x="610" y="70" width="250" height="80" rx="8" fill="#8172B3" fill-opacity="0.24" stroke="#8172B3" class="bxii"/>
+<text x="735.0" y="101.5" text-anchor="middle" dominant-baseline="middle" class="tii">pool IntranetApp</text>
+<text x="735.0" y="118.5" text-anchor="middle" dominant-baseline="middle" class="sii">w3wp.exe as IIS AppPool\IntranetApp</text>
+<rect x="610" y="180" width="250" height="80" rx="8" fill="#8172B3" fill-opacity="0.24" stroke="#8172B3" class="bxii"/>
+<text x="735.0" y="211.5" text-anchor="middle" dominant-baseline="middle" class="tii">pool ReportsApp</text>
+<text x="735.0" y="228.5" text-anchor="middle" dominant-baseline="middle" class="sii">w3wp.exe as CONTOSO\svc-reports</text>
+<rect x="610" y="290" width="250" height="60" rx="8" fill="#8C8C8C" fill-opacity="0.24" stroke="#8C8C8C" class="bxii"/>
+<text x="735.0" y="311.5" text-anchor="middle" dominant-baseline="middle" class="tii">applicationHost.config</text>
+<text x="735.0" y="328.5" text-anchor="middle" dominant-baseline="middle" class="sii">where all of this is written down</text>
+<path d="M272,110 C440,40 560,90 606,110" class="lnii" stroke-dasharray="5 4"/>
+<path d="M526,110 C570,110 570,220 606,220" class="lnii" stroke-dasharray="5 4"/>
+</svg>

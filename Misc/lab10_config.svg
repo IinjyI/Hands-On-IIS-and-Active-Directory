@@ -1,0 +1,53 @@
+<svg viewBox="0 0 880 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The IIS configuration hierarchy" width="100%" style="max-width:880px;height:auto;display:block;margin:0 auto">
+<defs>
+<marker id="cf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+<style>
+.tcf { font: 500 13px system-ui,sans-serif; fill: currentColor; }
+.scf { font: 400 11px system-ui,sans-serif; fill: currentColor; opacity: .72; }
+.bcf { font: 600 14px system-ui,sans-serif; fill: currentColor; }
+.mcf { font: 500 12px ui-monospace,Consolas,monospace; fill: currentColor; }
+.lncf { stroke: currentColor; stroke-width: 1.6; fill: none; opacity:.75; marker-end: url(#cf-arrow); }
+.plcf { stroke: currentColor; stroke-width: 1.3; fill: none; opacity:.5; }
+.bxcf { stroke-opacity:.6; stroke-width:1.4; }
+</style>
+<text x="440.0" y="22.0" text-anchor="middle" dominant-baseline="middle" class="bcf">Configuration is merged top-down: each level may add, change or remove what the levels above said</text>
+<rect x="20" y="50" width="300" height="42" rx="8" fill="#8C8C8C" fill-opacity="0.22" stroke="#8C8C8C" class="bxcf"/>
+<text x="170.0" y="62.5" text-anchor="middle" dominant-baseline="middle" class="tcf">machine.config</text>
+<text x="170.0" y="79.5" text-anchor="middle" dominant-baseline="middle" class="scf">%windir%\Microsoft.NET\Framework64\v4.0.30319\Config</text>
+<text x="340.0" y="76.0" text-anchor="start" dominant-baseline="middle" class="mcf">MACHINE</text>
+<rect x="42" y="102" width="300" height="42" rx="8" fill="#8C8C8C" fill-opacity="0.22" stroke="#8C8C8C" class="bxcf"/>
+<text x="192.0" y="114.5" text-anchor="middle" dominant-baseline="middle" class="tcf">root web.config</text>
+<text x="192.0" y="131.5" text-anchor="middle" dominant-baseline="middle" class="scf">same folder: ASP.NET defaults for all sites</text>
+<text x="362.0" y="128.0" text-anchor="start" dominant-baseline="middle" class="mcf">MACHINE/WEBROOT</text>
+<line x1="36" y1="94" x2="36" y2="106" class="lncf"/>
+<rect x="64" y="154" width="300" height="42" rx="8" fill="#4C72B0" fill-opacity="0.22" stroke="#4C72B0" class="bxcf"/>
+<text x="214.0" y="166.5" text-anchor="middle" dominant-baseline="middle" class="tcf">applicationHost.config</text>
+<text x="214.0" y="183.5" text-anchor="middle" dominant-baseline="middle" class="scf">%windir%\System32\inetsrv\config: pools, sites, locks</text>
+<text x="384.0" y="180.0" text-anchor="start" dominant-baseline="middle" class="mcf">MACHINE/WEBROOT/APPHOST</text>
+<line x1="58" y1="146" x2="58" y2="158" class="lncf"/>
+<rect x="86" y="206" width="300" height="42" rx="8" fill="#55A868" fill-opacity="0.22" stroke="#55A868" class="bxcf"/>
+<text x="236.0" y="218.5" text-anchor="middle" dominant-baseline="middle" class="tcf">site web.config</text>
+<text x="236.0" y="235.5" text-anchor="middle" dominant-baseline="middle" class="scf">D:\Sites\Intranet\web.config</text>
+<text x="406.0" y="232.0" text-anchor="start" dominant-baseline="middle" class="mcf">MACHINE/WEBROOT/APPHOST/Intranet</text>
+<line x1="80" y1="198" x2="80" y2="210" class="lncf"/>
+<rect x="108" y="258" width="300" height="42" rx="8" fill="#55A868" fill-opacity="0.22" stroke="#55A868" class="bxcf"/>
+<text x="258.0" y="270.5" text-anchor="middle" dominant-baseline="middle" class="tcf">application web.config</text>
+<text x="258.0" y="287.5" text-anchor="middle" dominant-baseline="middle" class="scf">D:\Sites\Reports\web.config</text>
+<text x="428.0" y="284.0" text-anchor="start" dominant-baseline="middle" class="mcf">…/APPHOST/Intranet/reports</text>
+<line x1="102" y1="250" x2="102" y2="262" class="lncf"/>
+<rect x="130" y="310" width="300" height="42" rx="8" fill="#CCB974" fill-opacity="0.22" stroke="#CCB974" class="bxcf"/>
+<text x="280.0" y="322.5" text-anchor="middle" dominant-baseline="middle" class="tcf">folder web.config</text>
+<text x="280.0" y="339.5" text-anchor="middle" dominant-baseline="middle" class="scf">D:\Sites\Reports\admin\web.config</text>
+<text x="450.0" y="336.0" text-anchor="start" dominant-baseline="middle" class="mcf">…/APPHOST/Intranet/reports/admin</text>
+<line x1="124" y1="302" x2="124" y2="314" class="lncf"/>
+<text x="330.0" y="30.0" text-anchor="start" dominant-baseline="middle" class="scf">configuration path</text>
+<rect x="640" y="40" width="225" height="125" rx="8" fill="#C44E52" fill-opacity="0.1" stroke="#C44E52" class="bxcf"/>
+<text x="752.0" y="62.0" text-anchor="middle" dominant-baseline="middle" class="bcf">locking</text>
+<text x="752.0" y="86.0" text-anchor="middle" dominant-baseline="middle" class="scf">overrideModeDefault=&quot;Deny&quot;</text>
+<text x="752.0" y="104.0" text-anchor="middle" dominant-baseline="middle" class="scf">&lt;location overrideMode=&quot;Deny&quot;&gt;</text>
+<text x="752.0" y="128.0" text-anchor="middle" dominant-baseline="middle" class="scf">a lower level setting a locked</text>
+<text x="752.0" y="146.0" text-anchor="middle" dominant-baseline="middle" class="scf">section gets HTTP 500.19</text>
+</svg>

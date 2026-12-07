@@ -1,0 +1,49 @@
+<svg viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An access token" width="100%" style="max-width:820px;height:auto;display:block;margin:0 auto">
+<defs>
+<marker id="tk-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+<style>
+.ttk { font: 500 13px system-ui,sans-serif; fill: currentColor; }
+.stk { font: 400 11px system-ui,sans-serif; fill: currentColor; opacity: .72; }
+.btk { font: 600 14px system-ui,sans-serif; fill: currentColor; }
+.mtk { font: 500 12px ui-monospace,Consolas,monospace; fill: currentColor; }
+.lntk { stroke: currentColor; stroke-width: 1.6; fill: none; opacity:.75; marker-end: url(#tk-arrow); }
+.pltk { stroke: currentColor; stroke-width: 1.3; fill: none; opacity:.5; }
+.bxtk { stroke-opacity:.6; stroke-width:1.4; }
+</style>
+<text x="410.0" y="22.0" text-anchor="middle" dominant-baseline="middle" class="btk">An access token: a snapshot of who you are, taken at logon</text>
+<rect x="30" y="50" width="360" height="260" rx="8" fill="#4C72B0" fill-opacity="0.08" stroke="#4C72B0" class="bxtk"/>
+<text x="210.0" y="70.0" text-anchor="middle" dominant-baseline="middle" class="btk">access token</text>
+<rect x="46" y="86" width="328" height="30" rx="8" fill="#4C72B0" fill-opacity="0.2" stroke="#4C72B0" class="bxtk"/>
+<text x="56.0" y="101.0" text-anchor="start" dominant-baseline="middle" class="ttk">user SID</text>
+<text x="364.0" y="101.0" text-anchor="end" dominant-baseline="middle" class="stk">S-1-5-21-…-1001</text>
+<rect x="46" y="122" width="328" height="30" rx="8" fill="#8172B3" fill-opacity="0.2" stroke="#8172B3" class="bxtk"/>
+<text x="56.0" y="137.0" text-anchor="start" dominant-baseline="middle" class="ttk">group SIDs + attributes</text>
+<text x="364.0" y="137.0" text-anchor="end" dominant-baseline="middle" class="stk">enabled · deny-only · logon SID</text>
+<rect x="46" y="158" width="328" height="30" rx="8" fill="#DD8452" fill-opacity="0.2" stroke="#DD8452" class="bxtk"/>
+<text x="56.0" y="173.0" text-anchor="start" dominant-baseline="middle" class="ttk">privileges</text>
+<text x="364.0" y="173.0" text-anchor="end" dominant-baseline="middle" class="stk">SeChangeNotify, SeImpersonate, …</text>
+<rect x="46" y="194" width="328" height="30" rx="8" fill="#CCB974" fill-opacity="0.2" stroke="#CCB974" class="bxtk"/>
+<text x="56.0" y="209.0" text-anchor="start" dominant-baseline="middle" class="ttk">integrity level</text>
+<text x="364.0" y="209.0" text-anchor="end" dominant-baseline="middle" class="stk">Medium (S-1-16-8192)</text>
+<rect x="46" y="230" width="328" height="30" rx="8" fill="#8C8C8C" fill-opacity="0.2" stroke="#8C8C8C" class="bxtk"/>
+<text x="56.0" y="245.0" text-anchor="start" dominant-baseline="middle" class="ttk">owner, primary group, default DACL</text>
+<text x="364.0" y="245.0" text-anchor="end" dominant-baseline="middle" class="stk">used for objects you create</text>
+<rect x="46" y="266" width="328" height="30" rx="8" fill="#64B5CD" fill-opacity="0.2" stroke="#64B5CD" class="bxtk"/>
+<text x="56.0" y="281.0" text-anchor="start" dominant-baseline="middle" class="ttk">type</text>
+<text x="364.0" y="281.0" text-anchor="end" dominant-baseline="middle" class="stk">primary / impersonation + level</text>
+<rect x="470" y="60" width="320" height="70" rx="8" fill="#55A868" fill-opacity="0.24" stroke="#55A868" class="bxtk"/>
+<text x="630.0" y="86.5" text-anchor="middle" dominant-baseline="middle" class="ttk">security descriptor (Lab 06)</text>
+<text x="630.0" y="103.5" text-anchor="middle" dominant-baseline="middle" class="stk">owner · DACL of ACEs, each naming a SID</text>
+<rect x="470" y="160" width="320" height="70" rx="8" fill="#C44E52" fill-opacity="0.24" stroke="#C44E52" class="bxtk"/>
+<text x="630.0" y="186.5" text-anchor="middle" dominant-baseline="middle" class="ttk">AccessCheck</text>
+<text x="630.0" y="203.5" text-anchor="middle" dominant-baseline="middle" class="stk">compares the two, answers granted / denied</text>
+<rect x="470" y="255" width="320" height="56" rx="8" fill="#8C8C8C" fill-opacity="0.24" stroke="#8C8C8C" class="bxtk"/>
+<text x="630.0" y="274.5" text-anchor="middle" dominant-baseline="middle" class="ttk">privileges are checked separately</text>
+<text x="630.0" y="291.5" text-anchor="middle" dominant-baseline="middle" class="stk">e.g. SeBackup bypasses the DACL entirely</text>
+<path d="M390,140 C430,140 430,195 466,195" class="lntk"/>
+<line x1="630" y1="130" x2="630" y2="156" class="lntk"/>
+<path d="M390,212 C430,212 430,283 466,283" class="lntk" stroke-dasharray="5 4"/>
+</svg>

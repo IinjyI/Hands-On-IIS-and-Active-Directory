@@ -1,0 +1,46 @@
+<svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The IIS request pipeline" width="100%" style="max-width:880px;height:auto;display:block;margin:0 auto">
+<defs>
+<marker id="pl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+<style>
+.tpl { font: 500 13px system-ui,sans-serif; fill: currentColor; }
+.spl { font: 400 11px system-ui,sans-serif; fill: currentColor; opacity: .72; }
+.bpl { font: 600 14px system-ui,sans-serif; fill: currentColor; }
+.mpl { font: 500 12px ui-monospace,Consolas,monospace; fill: currentColor; }
+.lnpl { stroke: currentColor; stroke-width: 1.6; fill: none; opacity:.75; marker-end: url(#pl-arrow); }
+.plpl { stroke: currentColor; stroke-width: 1.3; fill: none; opacity:.5; }
+.bxpl { stroke-opacity:.6; stroke-width:1.4; }
+</style>
+<text x="440.0" y="22.0" text-anchor="middle" dominant-baseline="middle" class="bpl">The pipeline: each stage can end the request, each with its own status code</text>
+<rect x="20" y="70" width="150" height="90" rx="8" fill="#C44E52" fill-opacity="0.24" stroke="#C44E52" class="bxpl"/>
+<text x="95.0" y="106.5" text-anchor="middle" dominant-baseline="middle" class="tpl">request filtering</text>
+<text x="95.0" y="123.5" text-anchor="middle" dominant-baseline="middle" class="spl">BeginRequest</text>
+<text x="95.0" y="182.0" text-anchor="middle" dominant-baseline="middle" class="spl">404.5 – 404.19</text>
+<rect x="192" y="70" width="150" height="90" rx="8" fill="#DD8452" fill-opacity="0.24" stroke="#DD8452" class="bxpl"/>
+<text x="267.0" y="106.5" text-anchor="middle" dominant-baseline="middle" class="tpl">authentication</text>
+<text x="267.0" y="123.5" text-anchor="middle" dominant-baseline="middle" class="spl">AuthenticateRequest</text>
+<text x="267.0" y="182.0" text-anchor="middle" dominant-baseline="middle" class="spl">401.1, 401.2</text>
+<line x1="170" y1="115" x2="188" y2="115" class="lnpl"/>
+<rect x="364" y="70" width="150" height="90" rx="8" fill="#8172B3" fill-opacity="0.24" stroke="#8172B3" class="bxpl"/>
+<text x="439.0" y="106.5" text-anchor="middle" dominant-baseline="middle" class="tpl">URL authorization</text>
+<text x="439.0" y="123.5" text-anchor="middle" dominant-baseline="middle" class="spl">AuthorizeRequest</text>
+<text x="439.0" y="182.0" text-anchor="middle" dominant-baseline="middle" class="spl">401 / 403</text>
+<line x1="342" y1="115" x2="360" y2="115" class="lnpl"/>
+<rect x="536" y="70" width="150" height="90" rx="8" fill="#4C72B0" fill-opacity="0.24" stroke="#4C72B0" class="bxpl"/>
+<text x="611.0" y="106.5" text-anchor="middle" dominant-baseline="middle" class="tpl">handler</text>
+<text x="611.0" y="123.5" text-anchor="middle" dominant-baseline="middle" class="spl">ExecuteRequestHandler</text>
+<text x="611.0" y="182.0" text-anchor="middle" dominant-baseline="middle" class="spl">static file, ASP.NET…</text>
+<line x1="514" y1="115" x2="532" y2="115" class="lnpl"/>
+<rect x="708" y="70" width="150" height="90" rx="8" fill="#55A868" fill-opacity="0.24" stroke="#55A868" class="bxpl"/>
+<text x="783.0" y="106.5" text-anchor="middle" dominant-baseline="middle" class="tpl">file access check</text>
+<text x="783.0" y="123.5" text-anchor="middle" dominant-baseline="middle" class="spl">as the user or pool</text>
+<text x="783.0" y="182.0" text-anchor="middle" dominant-baseline="middle" class="spl">401.3</text>
+<line x1="686" y1="115" x2="704" y2="115" class="lnpl"/>
+<text x="440.0" y="44.0" text-anchor="middle" dominant-baseline="middle" class="spl">HTTP.sys has already parsed, canonicalized and routed the request (Lab 08)</text>
+<rect x="20" y="220" width="840" height="86" rx="8" fill="#8C8C8C" fill-opacity="0.08" stroke="#8C8C8C" class="bxpl"/>
+<text x="30.0" y="242.0" text-anchor="start" dominant-baseline="middle" class="tpl">who is the request running as?</text>
+<text x="30.0" y="266.0" text-anchor="start" dominant-baseline="middle" class="spl">anonymous: IUSR, or the pool identity (Lab 11)     Basic: the user, after LogonUser checks the password</text>
+<text x="30.0" y="288.0" text-anchor="start" dominant-baseline="middle" class="spl">Windows (Negotiate): Kerberos or NTLM, the user, impersonated     the worker itself: always the pool identity</text>
+</svg>
