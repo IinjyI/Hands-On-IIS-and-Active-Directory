@@ -9,7 +9,7 @@ description: How the Hands-On IIS Hosting and Active Directory Permissions labs 
 
 The 19 labs build in five stages:
 
-1. **Foundations (Labs 1-3).** A working environment, and driving Windows from Python and PowerShell.
+1. **Foundations (Labs 1-3).** A working environment, and the PowerShell the rest of the series is written in.
 2. **The Windows security model (Labs 4-7).** SIDs, tokens, security descriptors and inheritance — enough to predict any NTFS access decision, and to check the prediction against Windows.
 3. **IIS hosting (Labs 8-13).** Routing requests, configuring sites and pools, choosing identities, authenticating, authorizing, and serving HTTPS.
 4. **Active Directory (Labs 14-17).** Querying the directory, designing groups, delegating permissions on directory objects, and making Kerberos work for web applications.
@@ -19,11 +19,11 @@ The 19 labs build in five stages:
 
 A few ideas show up again and again, and they are worth naming:
 
-- **Every request has two identities.** The worker process runs as the pool identity; static files are opened as the authenticated user. Most permission bugs come from asking about the wrong one ([Lab 01](labs/Lab-01.ipynb), [Lab 11](labs/Lab-11.ipynb)).
-- **Names are labels; SIDs are identities.** ACLs, tokens and Kerberos tickets all carry SIDs, and a renamed or recreated account is a different principal ([Lab 04](labs/Lab-04.ipynb)).
-- **Tokens are snapshots.** Group changes take effect at the next logon — or with Kerberos, the next ticket — not when the change is made ([Lab 05](labs/Lab-05.ipynb), [Lab 17](labs/Lab-17.ipynb)).
-- **Order decides.** ACE order in a DACL, deny-first URL authorization, the merging of configuration levels: the same rules in a different order give a different answer ([Lab 06](labs/Lab-06.ipynb), [Lab 10](labs/Lab-10.ipynb), [Lab 12](labs/Lab-12.ipynb)).
-- **Layers protect each other, and hide each other's drift.** Check outcomes against requirements, and audit the design separately ([Lab 19](labs/Lab-19.ipynb)).
+- **Every request has two identities.** The worker process runs as the pool identity; static files are opened as the authenticated user. Most permission bugs come from asking about the wrong one ([Lab 01](labs/Lab-01.md), [Lab 11](labs/Lab-11.md)).
+- **Names are labels; SIDs are identities.** ACLs, tokens and Kerberos tickets all carry SIDs, and a renamed or recreated account is a different principal ([Lab 04](labs/Lab-04.md)).
+- **Tokens are snapshots.** Group changes take effect at the next logon — or with Kerberos, the next ticket — not when the change is made ([Lab 05](labs/Lab-05.md), [Lab 17](labs/Lab-17.md)).
+- **Order decides.** ACE order in a DACL, deny-first URL authorization, the merging of configuration levels: the same rules in a different order give a different answer ([Lab 06](labs/Lab-06.md), [Lab 10](labs/Lab-10.md), [Lab 12](labs/Lab-12.md)).
+- **Layers protect each other, and hide each other's drift.** Check outcomes against requirements, and audit the design separately ([Lab 19](labs/Lab-19.md)).
 - **Build it by hand once, then check it against Windows.** Every lab implements the mechanism, compares it with what Windows actually does, and then uses Windows' own tools.
 
 Each lab ends with an experiment section. Those are the point — the code is meant to be broken and rebuilt.
@@ -39,7 +39,7 @@ Each lab ends with an experiment section. Those are the point — the code is me
 7. [Active Directory Schema](https://learn.microsoft.com/en-us/windows/win32/adschema/active-directory-schema) — classes, attributes, property sets and extended rights.
 8. [Kerberos Constrained Delegation Overview](https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-constrained-delegation-overview) — constrained and resource-based delegation.
 9. [Group Managed Service Accounts Overview](https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview) — service accounts with passwords nobody knows.
-10. [ldap3 documentation](https://ldap3.readthedocs.io/) — the Python LDAP library, and the mock server the Active Directory labs run on.
+10. [Search Filter Syntax](https://learn.microsoft.com/en-us/windows/win32/adsi/search-filter-syntax) — LDAP filters and Active Directory's matching rules, which the in-memory directory of Labs 14-19 implements.
 
 ## Additional resources
 
@@ -50,4 +50,4 @@ Each lab ends with an experiment section. Those are the point — the code is me
 
 ## License
 
-This project is [MIT licensed](https://github.com/IinjyI/Hands-On-IIS-and-Active-Directory/blob/main/LICENSE).
+This project is [MIT licensed](https://github.com/IinjyI/Hands-On-IIS-and-Active-Directory/blob/master/LICENSE).

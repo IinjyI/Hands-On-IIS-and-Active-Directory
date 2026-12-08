@@ -1,23 +1,17 @@
-/* Keep notebook-rendered images and matplotlib figures inside the content column */
-.jp-RenderedImage img,
+/* Keep diagrams, charts and animations inside the content column */
 .md-typeset img {
   max-width: 100%;
   height: auto;
 }
 
-/* Let wide notebook output (long prints, tracebacks) scroll instead of
-   breaking the page layout */
-.jp-OutputArea-output pre {
-  overflow-x: auto;
+/* Recorded output can be wide (log lines, generated scripts): scroll it rather than
+   wrapping it, so columns stay aligned as PowerShell printed them */
+.md-typeset pre > code {
+  white-space: pre;
 }
 
-/* Pandas/DataFrame-style HTML tables can be wide; scroll them, don't squeeze them */
-.jp-RenderedHTMLCommon table {
+/* Wide tables scroll instead of squeezing their columns */
+.md-typeset table:not([class]) {
   display: block;
   overflow-x: auto;
-}
-
-/* A little breathing room around notebook cells */
-.jp-Cell {
-  margin-bottom: 0.75em;
 }

@@ -2,13 +2,12 @@ name: Deploy docs
 
 on:
   push:
-    branches: [main]
+    branches: [master]
     paths:
       - "docs/**"
       - "mkdocs.yml"
-      - "requirements-docs.txt"
-      - "scripts/prepare_docs.py"
-      - "Lab-*.ipynb"
+      - "scripts/Prepare-Docs.ps1"
+      - "Lab-*.md"
       - "Misc/**"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
@@ -30,17 +29,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The site generator, MkDocs, is installed here on GitHub's build machine
+      # only; the repository itself holds just Markdown, PowerShell and config.
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
-          cache-dependency-path: requirements-docs.txt
 
-      - run: pip install -r requirements-docs.txt
+      - run: pip install mkdocs==1.6.1 mkdocs-material==9.7.7
 
-      # The notebooks are committed with their outputs and are not re-executed
-      # here: they need Windows, and the site shows the outputs as they were run.
-      - run: python scripts/prepare_docs.py
+      # The labs are committed with their recorded output and are not re-run
+      # here: they need Windows, and the site shows the output as recorded.
+      - name: Stage the labs in docs/labs
+        shell: pwsh
+        run: ./scripts/Prepare-Docs.ps1
 
       - run: mkdocs build --strict
 

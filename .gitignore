@@ -1,11 +1,6 @@
-# Python
-__pycache__/
-*.py[cod]
-.ipynb_checkpoints/
-
-# Docs site build (see mkdocs.yml + scripts/prepare_docs.py)
-# scripts/prepare_docs.py stages notebook copies into docs/labs/, and
-# `mkdocs build` writes the static site into site/ — neither is committed.
+# Docs site build (see mkdocs.yml and scripts/Prepare-Docs.ps1).
+# Prepare-Docs.ps1 copies the labs and Misc/ into docs/labs/, and
+# `mkdocs build` writes the static site into site/; neither is committed.
 site/
 docs/labs/
 .cache/

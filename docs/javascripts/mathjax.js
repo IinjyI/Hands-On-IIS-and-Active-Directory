@@ -1,17 +1,17 @@
-// The lab notebooks render their own LaTeX as plain HTML via nbconvert, not
-// through mkdocs' markdown pipeline, so this config scans the whole page rather
-// than only text wrapped by pymdownx.arithmatex. Single dollar signs are NOT
-// inline math here: machine and managed service accounts end in "$" (WEB01$,
-// gmsa-reports$), and two of them in one paragraph would be typeset as maths.
+// MathJax for the labs' few formulas (Lab 15's token size). pymdownx.arithmatex marks each
+// formula with the "arithmatex" class, and MathJax typesets only those. Single dollar signs
+// are not math anywhere (see mkdocs.yml): machine and managed service accounts end in "$"
+// (WEB01$, gmsa-reports$), and two of them in one paragraph would be typeset as math.
 window.MathJax = {
   tex: {
     inlineMath: [["\\(", "\\)"]],
-    displayMath: [["\\[", "\\]"], ["$$", "$$"]],
+    displayMath: [["\\[", "\\]"]],
     processEscapes: true,
     processEnvironments: true
   },
   options: {
-    skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+    ignoreHtmlClass: ".*|",
+    processHtmlClass: "arithmatex"
   }
 };
 

@@ -2,36 +2,35 @@
 
 This repository contains a series of hands-on labs on how Windows decides who may do what, for anyone who hosts web applications on IIS or manages access in Active Directory. The labs start from the security model every Windows machine shares — SIDs, tokens, ACLs and the access check — then follow a request through HTTP.sys and IIS, and end with the Active Directory side: groups, permissions on directory objects, and Kerberos.
 
-Every mechanism is built by hand in Python and then checked against Windows itself. The access check, for instance, is implemented from scratch in Lab 06 and compared with Windows' own `AccessCheck` over thousands of random cases.
+Every mechanism is built by hand in PowerShell and then checked against Windows itself. The access check, for instance, is implemented from scratch in Lab 06 and compared with Windows' own `AccessCheck` over thousands of random cases.
+
+The whole series is Markdown and PowerShell. It runs on the Windows PowerShell 5.1 that comes with Windows, with nothing to install. The labs can also be read online, with their recorded output, at [iinjyi.github.io/Hands-On-IIS-and-Active-Directory](https://iinjyi.github.io/Hands-On-IIS-and-Active-Directory/).
 
 ## Getting Started
 
-Lab 02 walks through the setup from scratch. If you already have Miniconda, this is the whole setup:
+Lab 02 walks through the setup in detail. In short, clone the repository and open PowerShell in its folder:
 
-```bash
-conda create -n envIIS python=3.12 -y
-```
-
-```bash
-conda activate envIIS && pip install jupyter ipykernel matplotlib ldap3 cryptography
-```
-
-Then start Jupyter from the repository folder, so that the notebooks can import the series' helper module, `winlab.py`:
-
-```bash
+```powershell
 git clone https://github.com/IinjyI/Hands-On-IIS-and-Active-Directory.git
 cd Hands-On-IIS-and-Active-Directory
-jupyter lab
 ```
 
-The labs need Windows 10, Windows 11 or Windows Server, and **no administrator rights**. They never install IIS or change system settings. They read your own token, create and remove folders under `%TEMP%`, and run small HTTP.sys listeners on `localhost:8123`. Active Directory is simulated with an in-memory LDAP directory (`ldap3`'s mock server, with the schema of a real domain controller), so no domain is needed either. Cells that need IIS or a domain check first and say so when they skip. Lab 02 also describes an optional two-machine lab (a domain controller and an IIS server) for running the designs for real.
+Each lab is two files. `Lab-NN.md` holds the explanations, every code block, and the output each block printed when the lab was recorded, so you can read it here without running anything. `Lab-NN.ps1` is the same code as one script. Every lab imports the series' module, `WinLab.psm1`, from the repository folder. Run the blocks one at a time (paste them into a console, or select them in VS Code and press `F8`), or a whole lab at once:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Lab-06.ps1
+```
+
+The labs need Windows 10, Windows 11 or Windows Server, and **no administrator rights**. They never install IIS or change system settings. They read your own token, create and remove folders under `%TEMP%`, and run small HTTP.sys listeners on `localhost:8123`. Active Directory is simulated by an in-memory directory in `WinLab.psm1` that evaluates LDAP filters, including Active Directory's own matching rules, the way a domain controller does, so no domain is needed either. Blocks that need IIS or a domain check first and say so when they skip. Lab 02 also describes an optional two-machine lab (a domain controller and an IIS server) for running the designs for real.
+
+After changing a lab, `.\scripts\Build-Lab.ps1 -Lab 6` runs it end to end in a fresh PowerShell process, records each block's output in `Lab-06.md` (masking what identifies your machine), and regenerates `Lab-06.ps1`.
 
 ## Topics Covered
 
 ### 1. Foundations
 - Introduction: the journey of a request, and the two identities in every request.
-- Environment Setup: Miniconda, the environment for the notebooks, and checking what your machine can run.
-- PowerShell Refresher: driving Windows from Python through PowerShell, safely.
+- Environment Setup: Windows PowerShell 5.1, the execution policy, and checking what your machine can run.
+- PowerShell Refresher: objects, errors and idempotent scripts — the PowerShell the series is written in.
 
 ### 2. The Windows Security Model
 - Security Principals and SIDs: the identifiers behind every name.
@@ -63,10 +62,10 @@ The labs need Windows 10, Windows 11 or Windows Server, and **no administrator r
 - The journey of a request from the browser to a file on disk, the two identities in every request, your own identity, and a first permission check on a real file.
 
 ### 2. Environment Setup
-- What you need (and why administrator rights are not on the list), the environment for the notebooks, the text-encoding trap of calling PowerShell from Python, and an optional real lab with a domain controller and an IIS server.
+- What you need (and why administrator rights are not on the list), getting the labs, the execution policy and the mark of the web, two text-encoding traps, checking which labs run fully on your machine, and an optional real lab with a domain controller and an IIS server.
 
 ### 3. PowerShell Refresher for Administrators
-- Objects rather than text, getting them into Python with JSON, filtering left, errors and exit codes, encoded commands, and idempotent scripts.
+- Objects rather than text, exchanging objects as JSON and its traps, filtering left, errors and exit codes, native programs and encoded commands, idempotent scripts, and modules, including the series' own.
 
 ### 4. Security Principals and SIDs
 - The anatomy of a SID in text and binary, well-known SIDs, the machine SID, why names are ambiguous, and how service and application pool SIDs are computed.
@@ -120,7 +119,7 @@ The labs need Windows 10, Windows 11 or Windows Server, and **no administrator r
 
 The labs build in five stages:
 
-1. **Foundations (Labs 1-3).** A working environment, and driving Windows from Python and PowerShell.
+1. **Foundations (Labs 1-3).** A working environment, and the PowerShell the rest of the series is written in.
 2. **The Windows security model (Labs 4-7).** SIDs, tokens, security descriptors and inheritance — enough to predict any NTFS access decision, and to check the prediction against Windows.
 3. **IIS hosting (Labs 8-13).** Routing requests, configuring sites and pools, choosing identities, authenticating, authorizing, and serving HTTPS.
 4. **Active Directory (Labs 14-17).** Querying the directory, designing groups, delegating permissions on directory objects, and making Kerberos work for web applications.
@@ -148,7 +147,7 @@ Each lab ends with an experiment section. Those are the point — the code is me
 - [7] [Active Directory Schema](https://learn.microsoft.com/en-us/windows/win32/adschema/active-directory-schema): classes, attributes, property sets and extended rights.
 - [8] [Kerberos Constrained Delegation Overview](https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-constrained-delegation-overview): constrained and resource-based delegation.
 - [9] [Group Managed Service Accounts Overview](https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview): service accounts with passwords nobody knows.
-- [10] [ldap3 documentation](https://ldap3.readthedocs.io/): the Python LDAP library, and the mock server the Active Directory labs run on.
+- [10] [Search Filter Syntax](https://learn.microsoft.com/en-us/windows/win32/adsi/search-filter-syntax): LDAP filters and Active Directory's matching rules, which the in-memory directory of Labs 14-19 implements.
 
 ## Additional Resources
 
